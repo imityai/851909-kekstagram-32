@@ -25,7 +25,6 @@ const isPalindrome = (string) => {
 
 const isPalindromeRefactored = (string) => {
   const normalized = string.replaceAll(' ', '').toLowerCase();
-
   // 2️⃣ Превращаем строку в массив символов, переворачиваем массив и собираем обратно в строку
   //    split('') — разбивает строку на массив символов
   //    reverse() — переворачивает массив
