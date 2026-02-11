@@ -36,3 +36,28 @@ const isPalindromeRefactored = (string) => {
 
 isPalindrome('топот'); // true
 isPalindromeRefactored('ДовОд'); // true
+
+// 3
+const timeConverter = (time) => {
+  const [hours, minutes] = time.split(':');
+  return Number(hours) * 60 + Number(minutes);
+};
+
+const isEnoughTimeForMeeting = (workingDayStart, workingDayEnd, meetingStart, meetingLength) => {
+  const workingStart = timeConverter(workingDayStart);
+  const workingEnd = timeConverter(workingDayEnd);
+  const meetingStartInMinutes = timeConverter(meetingStart);
+  const meetingEnd = meetingStartInMinutes + meetingLength;
+
+  return (
+    meetingStartInMinutes >= workingStart &&
+    meetingEnd <= workingEnd
+  );
+};
+
+isEnoughTimeForMeeting('08:00', '17:30', '14:00', 90); // true
+isEnoughTimeForMeeting('8:0', '10:0', '8:0', 120); // true
+isEnoughTimeForMeeting('08:00', '14:30', '14:00', 90); // false
+isEnoughTimeForMeeting('14:00', '17:30', '08:0', 90); // false
+isEnoughTimeForMeeting('8:00', '17:30', '08:00', 900); // false
+
