@@ -1,4 +1,4 @@
-import {getRandomInteger, getRandomArrayElement } from './utill.js';
+import {getRandomInteger, getRandomArrayElement, createIdGenerator} from './utill.js';
 
 const PICTURE_COUNT = 25;
 const LIKE_MIN_COUNT = 15;
@@ -59,16 +59,6 @@ const COMMENT_LINE = [
   'Как можно было поймать такой неудачный момент?!',
 ];
 
-const createIdGenerator = () =>{
-  let lastId = 0;
-
-  return () => {
-    lastId += 1;
-
-    return lastId;
-  };
-};
-
 const generateRandomID = createIdGenerator();
 
 const generateMessage = (messages) =>
@@ -95,8 +85,8 @@ const createPhotoData = (index) => ({
   ),
 });
 
-const photoData = () => Array.from({ length: PICTURE_COUNT },
+const getPhotoData = () => Array.from({ length: PICTURE_COUNT },
   (_, index) => createPhotoData(index + 1)
 );
 
-export { photoData };
+export { getPhotoData };

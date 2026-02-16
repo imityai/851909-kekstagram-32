@@ -1,2 +1,5 @@
-import { photoData } from './data.js';
-photoData();
+import { getPhotoData } from './data.js';
+import { generateThumbnails } from './thumbnails.js';
+
+
+generateThumbnails(getPhotoData());

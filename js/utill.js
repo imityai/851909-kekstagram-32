@@ -5,8 +5,17 @@ const getRandomInteger = (a, b) => {
   return Math.floor(result);
 };
 
+const getRandomArrayElement = (array) =>
+  array[getRandomInteger(0, array.length - 1)];
 
-const getRandomArrayElement = (elements) =>
-  elements[getRandomInteger(0, elements.length - 1)];
+const createIdGenerator = () =>{
+  let lastId = 0;
 
-export {getRandomInteger, getRandomArrayElement};
+  return () => {
+    lastId += 1;
+
+    return lastId;
+  };
+};
+
+export {getRandomInteger, getRandomArrayElement, createIdGenerator};

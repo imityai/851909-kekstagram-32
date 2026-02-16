@@ -38,15 +38,17 @@ isPalindrome('топот'); // true
 isPalindromeRefactored('ДовОд'); // true
 
 // 3
-const timeConverter = (time) => {
+const converterToMinutes = (time) => {
   const [hours, minutes] = time.split(':');
-  return Number(hours) * 60 + Number(minutes);
+  const minutesInOneHour = 60;
+
+  return Number(hours) * minutesInOneHour + Number(minutes);
 };
 
 const isEnoughTimeForMeeting = (workingDayStart, workingDayEnd, meetingStart, meetingLength) => {
-  const workingStart = timeConverter(workingDayStart);
-  const workingEnd = timeConverter(workingDayEnd);
-  const meetingStartInMinutes = timeConverter(meetingStart);
+  const workingStart = converterToMinutes(workingDayStart);
+  const workingEnd = converterToMinutes(workingDayEnd);
+  const meetingStartInMinutes = converterToMinutes(meetingStart);
   const meetingEnd = meetingStartInMinutes + meetingLength;
 
   return (
@@ -60,4 +62,3 @@ isEnoughTimeForMeeting('8:0', '10:0', '8:0', 120); // true
 isEnoughTimeForMeeting('08:00', '14:30', '14:00', 90); // false
 isEnoughTimeForMeeting('14:00', '17:30', '08:0', 90); // false
 isEnoughTimeForMeeting('8:00', '17:30', '08:00', 900); // false
-
